@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Climate Risk Dashboard</title>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ✅ SINGLE SIDEBAR -->
+    <div class="sidebar">
+
+        <!-- Header -->
+        <div class="sidebar-header">
+            <h3>🌾 Climate Risk Platform</h3>
+            <p>&nbsp;Web GIS Analysis | Monsoon Season</p>
+        </div>
+<div class="section">
+        <!-- Search -->
+        <div class="sidebar-search">
+            <input type="text" id="yearSearch" placeholder="Search Year (2000-2025)...">
+        </div>
+</div>
+<div class="section">
+        <!-- Dropdown -->
+        <nav class="navigation">
+            <div class="dropdown">
+                <button class="dropbtn">Select Analysis Year ▼</button>
+                <div class="dropdown-content" id="yearList"></div>
+            </div>
+        </nav>
+</div>    
+<div class="section">
+        <!-- ✅ ANALYSIS BOX HERE (BELOW BUTTON) -->
+        <div id="analysisBox" class="analysis-box">
+            <b>📊 SPEI Analysis</b><br>
+            Select a year & month
+        </div>
+<div class="location-filter">
+</div>  
+<div class="section">
+    <div class="filter-title">📍 Location Filter</div>
+
+    <div class="filter-grid">
+        <select id="stateSelect">
+            <option>Select State</option>
+        </select>
+
+        <select id="districtSelect">
+            <option>Select District</option>
+        </select>
+
+        <select id="tehsilSelect">
+            <option>Select Tehsil</option>
+        </select>
+
+        <select id="villageSelect">
+            <option>Select Village</option>
+        </select>
+    </div>
+
+    <button id="clearBtn">Clear</button>
+
+</div>
+</div>
+<div class="section">
+    <div class="filter-title">📊 Spatial Analysis</div>
+    
+    <div class="analysis-grid">
+        <button class="analysis-btn" id="btnFreq">
+            <span class="btn-icon">🕒</span>
+            Drought Frequency
+        </button>
+        <button class="analysis-btn" id="btnCorr">
+            <span class="btn-icon">📈</span>
+            Correlation
+        </button>
+    </div>
+
+    <div id="modeDescription" class="mode-info">
+        Select a map layer to visualize basin-wide trends.
+    </div>
+
+    <button id="clearAnalysisBtn" class="btn-clear-analysis">
+        ✖ Clear Analysis Layers
+    </button>
+</div>
+<div class="section">
+        <!-- Footer -->
+        <div class="sidebar-footer">
+            <small>Data Source: SPEI INDEX</small>
+        </div>
+
+    </div>
+</div>
+    <!-- Map label -->
+  <div id="selectedLayer" class="selected-layer">
+    <div class="layer-indicator">
+        <span class="pulse-icon"></span>
+        <strong>Middle Tapi Basin</strong>
+    </div>
+    <div id="activeLayerName" class="layer-status">No layer selected</div>
+</div>
+
+    <!-- Map -->
+    <div id="map"></div>
+
+</div>
+<div id="analysisLegend" class="analysis-legend" style="display: none;">
+    <div class="legend-header" id="legendTitle">Analysis Map</div>
+    <div id="legend-content"></div> </div>
+<!-- Legend -->
+<div class="spei-legend">
+    <div class="legend-title">SPEI Index Classification</div>
+
+    <div class="legend-body">
+
+        <div class="legend-col">
+            <div>≥ 2.0</div>
+            <div>1.5 – 1.99</div>
+            <div>1.0 – 1.49</div>
+            <div>-0.99 – 0.99</div>
+            <div>-1.0 – -1.49</div>
+            <div>-1.5 – -1.99</div>
+            <div>≤ -2.0</div>
+        </div>
+
+        <div class="color-bar"></div>
+
+        <div class="legend-col">
+            <div>Extremely Wet</div>
+            <div>Very Wet</div>
+            <div>Moderately Wet</div>
+            <div>Near Normal</div>
+            <div>Moderate Drought</div>
+            <div>Severe Drought</div>
+            <div>Extreme Drought</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+
+</body>
+</html>
